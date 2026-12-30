@@ -1,1 +1,124 @@
+{
+  "baselineDate": "2026-12-23",
+  "usMacroBar": [
+    {
+      "symbol": "FERG",
+      "yfSymbol": "FERG",
+      "name": "Ferguson Enterprises",
+      "role": "実体経済・DC配管/空調インフラ先行",
+      "guruNote": "クラーマン5位(6.9%)・ペルツ5位(7.3%)一致保有",
+      "currency": "USD"
+    },
+    {
+      "symbol": "NEM",
+      "yfSymbol": "NEM",
+      "name": "Newmont",
+      "role": "実質金利・通貨希薄化/金ヘッジ先行",
+      "guruNote": "ダリオ9位(1.1%)・ドラッケンミラー新規取得",
+      "currency": "USD"
+    }
+  ],
+  "jpTargets": [
+    {
+      "code": "5020",
+      "yfSymbol": "5020.T",
+      "name": "ENEOS HD",
+      "layer": "① 物理インフラ・資源源流",
+      "guruLink": "バフェット資源ヘッジ(CVX/OXY計10.5%)と同軸",
+      "thesis": "製油所・ナフサ国策補助(最大2/3)＆1株分割しやすい再起の起点",
+      "basePrice": 1239,
+      "targets": { "probe": 1085, "core": 950, "climax": 845 }
+    },
+    {
+      "code": "8058",
+      "yfSymbol": "8058.T",
+      "name": "三菱商事",
+      "layer": "① 物理インフラ・資源源流",
+      "guruLink": "バフェット13F外の5大商社コア保有",
+      "thesis": "LNG・原料炭権益と累進配当によるインフレ防衛の金庫",
+      "basePrice": 5335,
+      "targets": { "probe": 4460, "core": 3900, "climax": 3570 }
+    },
+    {
+      "code": "9503",
+      "yfSymbol": "9503.T",
+      "name": "関西電力",
+      "layer": "② 電力・熱力学の関所",
+      "guruLink": "テッパー(Vistra)・アインホーン(PG&E)と同軸",
+      "thesis": "黒部水力＋原発再稼働の圧倒的ベースロード電源と送配電の関所",
+      "basePrice": 2734,
+      "targets": { "probe": 2500, "core": 2285, "climax": 2000 }
+    },
+    {
+      "code": "4043",
+      "yfSymbol": "4043.T",
+      "name": "トクヤマ",
+      "layer": "② 電力・熱力学の関所",
+      "guruLink": "クーパーマン首位Vertiv(液冷・熱処理16.1%)と同軸",
+      "thesis": "放熱素材「高純度窒化アルミ」世界約7割。地上DC・宇宙放射冷却の双方で必須",
+      "basePrice": 3699,
+      "targets": { "probe": 3500, "core": 3110, "climax": 2800 }
+    },
+    {
+      "code": "6617",
+      "yfSymbol": "6617.T",
+      "name": "東光高岳",
+      "layer": "② 電力・熱力学の関所",
+      "guruLink": "ラフォント保有GE Vernova(送配電・電力機器)と同軸",
+      "thesis": "納期2〜3年待ちの特高変圧器・受変電ボトルネック＋東電送配電再編",
+      "basePrice": 5070,
+      "targets": { "probe": 4550, "core": 4185, "climax": 3825 }
+    },
+    {
+      "code": "4901",
+      "yfSymbol": "4901.T",
+      "name": "富士フイルムHD",
+      "layer": "③ 物理記録・サイバー防衛",
+      "guruLink": "テリー・スミス流の消耗品リピートモデル＋物理保管",
+      "thesis": "XRXの一過性急騰と異なるLTO磁気テープ世界8割・複合機・先端半導体材料",
+      "basePrice": 3400,
+      "targets": { "probe": 3150, "core": 2850, "climax": 2550 }
+    },
+    {
+      "code": "4307",
+      "yfSymbol": "4307.T",
+      "name": "野村総合研究所",
+      "layer": "③ 物理記録・サイバー防衛",
+      "guruLink": "テリー・スミス保有Fortinet(削れない防衛IT)と同軸",
+      "thesis": "銀証連携・共通BaaS停止・2027年3月暗号移行で不可欠な金融防衛インフラ",
+      "basePrice": 4800,
+      "targets": { "probe": 4400, "core": 4000, "climax": 3600 }
+    },
+    {
+      "code": "5713",
+      "yfSymbol": "5713.T",
+      "name": "住友金属鉱山",
+      "layer": "④ スピンオフ純化・上流鉱山",
+      "guruLink": "ダリオ・ドラッケンミラーの金鉱株＆現物銅枯渇ヘッジ",
+      "thesis": "単純製錬の加工賃悪化と無縁の自前銅・金鉱山権益（DOE 3.5%下限）",
+      "basePrice": 6273,
+      "targets": { "probe": 5900, "core": 5175, "climax": 4600 }
+    },
+    {
+      "code": "5016",
+      "yfSymbol": "5016.T",
+      "name": "JX金属",
+      "layer": "④ スピンオフ純化・上流鉱山",
+      "guruLink": "ペルツ(GE分割/Solventum)・アインホーン(Versigent)型スピンオフ",
+      "thesis": "ENEOS分離の純粋先端素材。半導体ターゲット材6割＆宇宙光通信InP基板",
+      "basePrice": 1980,
+      "targets": { "probe": 1750, "core": 1500, "climax": 1250 }
+    },
+    {
+      "code": "4183",
+      "yfSymbol": "4183.T",
+      "name": "三井化学",
+      "layer": "④ スピンオフ純化・上流鉱山",
+      "guruLink": "コングロマリット割引解消・高収益素材への事業純化枠",
+      "thesis": "2027年近傍の石化分離によるEUVペリクル等ICT素材メーカーへの変貌待ち",
+      "basePrice": 1718,
+      "targets": { "probe": 1665, "core": 1500, "climax": 1360 }
+    }
+  ]
+}
 
