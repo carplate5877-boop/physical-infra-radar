@@ -1,1 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>物理インフラ主権・動的監視レーダー</title>
+<style>
+  body { margin: 0; padding: 0; background: transparent; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; color: #f8fafc; }
+  .wrap { background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 18px; max-width: 860px; margin: 0 auto; box-sizing: border-box; }
+  .hdr { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #1e293b; padding-bottom: 12px; margin-bottom: 14px; }
+  .tag { background: #eab308; color: #0f172a; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
+  .upd { font-size: 11px; color: #94a3b8; }
+  /* 上部：米国先行指標バー */
+  .macro-box { background: #111827; border: 1px solid #334155; border-radius: 10px; padding: 12px; margin-bottom: 16px; }
+  .regime { font-size: 12px; font-weight: 700; color: #38bdf8; margin-bottom: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+  .us-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .us-item { background: #1e293b; border-radius: 8px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  /* フィルター＆日本株カード */
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tab { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; }
+  .tab.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .card { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 12px; transition: border-color 0.15s; }
+  .card.PROBE { border-color: #eab308; background: #1c1917; }
+  .card.CORE { border-color: #f97316; background: #271711; }
+  .card.CLIMAX { border-color: #ef4444; background: #2a1215; }
+  .up { color: #4ade80; }
+  .dn { color: #f87171; }
+  .status-pill { font-size: 11px; font-weight: 700; padding: 5px 8px; border-radius: 6px; background: #0f172a; border: 1px solid #334155; margin-top: 8px; display: block; }
+  details summary { list-style: none; cursor: pointer; font-size: 11px; color: #38bdf8; margin-top: 8px; font-weight: 600; }
+  details summary::-webkit-details-marker { display: none; }
+  .detail-body { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #334155; font-size: 11.5px; color: #cbd5e1; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <span class="tag">LIVE SNAPSHOT RADAR</span>
+      <div style="font-size:17px;font-weight:800;margin-top:6px;">19人の巨匠13F × 物理インフラ迎撃ダッシュボード</div>
+    </div>
+    <div class="upd" id="updated-at">データ読込中...</div>
+  </div>
+
+  <div class="macro-box">
+    <div class="regime">
+      <span>🧭 先行指標レジーム：<span id="regime-text" style="color:#f8fafc;">判定中...</span></span>
+      <span style="font-size:11px;color:#94a3b8;font-weight:500;">朝07:05 / 夕15:50 自動更新</span>
+    </div>
+    <div class="us-bar" id="us-bar"></div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="jp-grid"></div>
+
+  <div style="margin-top:14px;padding-top:10px;border-top:1px solid #1e293b;font-size:11px;color:#64748b;">
+    ※記事執筆時点（2026年12月基準値）と閲覧当日の終値スナップショットを比較表示しています。特定銘柄の売買推奨ではありません。
+  </div>
+</div>
+
+<script>
+function makeSpark(arr, isUp) {
+  if (!arr || arr.length < 2) return "";
+  const min = Math.min(...arr), max = Math.max(...arr);
+  const range = (max - min) || 1;
+  const pts = arr.map((v, i) => {
+    const x = (i / (arr.length - 1)) * 64;
+    const y = 22 - ((v - min) / range) * 18;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(" ");
+  const col = isUp ? "#4ade80" : "#f87171";
+  return `<svg width="66" height="24" viewBox="0 0 66 24"><polyline fill="none" stroke="${col}" stroke-width="2" points="${pts}"/></svg>`;
+}
+
+Promise.all([
+  fetch("./data/master.json?t=" + Date.now()).then(r => r.json()),
+  fetch("./data/snapshot.json?t=" + Date.now()).then(r => r.json())
+]).then(([master, snap]) => {
+  document.getElementById("updated-at").textContent = "最終更新: " + (snap.updatedAt || "未取得");
+  document.getElementById("regime-text").textContent = snap.regimeSummary || "待機中";
+
+  // 米国先行バー描画
+  const usBar = document.getElementById("us-bar");
+  master.usMacroBar.forEach(u => {
+    const q = (snap.us && snap.us[u.symbol]) || {};
+    const chg = q.changePct || 0;
+    const cls = chg >= 0 ? "up" : "dn";
+    const sign = chg >= 0 ? "+" : "";
+    usBar.innerHTML += `
+      <div class="us-item">
+        <div>
+          <div style="font-size:10px;color:#94a3b8;">${u.role}</div>
+          <div style="font-size:14px;font-weight:800;">${u.name} (${u.symbol})</div>
+          <div style="font-size:10.5px;color:#cbd5e1;margin-top:2px;">${u.guruNote}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:15px;font-weight:800;">$${q.price ?? "--"}</div>
+          <div class="${cls}" style="font-size:11.5px;font-weight:700;">${sign}${chg}%</div>
+          ${makeSpark(q.sparkline, chg >= 0)}
+        </div>
+      </div>`;
+  });
+
+  // タブ＆日本株カード描画
+  const layers = ["すべて", ...new Set(master.jpTargets.map(j => j.layer))];
+  let active = "すべて";
+  const tabsEl = document.getElementById("tabs");
+  const gridEl = document.getElementById("jp-grid");
+
+  function render() {
+    tabsEl.innerHTML = "";
+    layers.forEach(l => {
+      const b = document.createElement("button");
+      b.className = "tab" + (active === l ? " active" : "");
+      b.textContent = l;
+      b.onclick = () => { active = l; render(); };
+      tabsEl.appendChild(b);
+    });
+
+    gridEl.innerHTML = "";
+    master.jpTargets.filter(j => active === "すべて" || j.layer === active).forEach(j => {
+      const q = (snap.jp && snap.jp[j.code]) || {};
+      const chg = q.changePct ?? 0;
+      const st = q.status || { code: "WAIT", label: "データ待機中" };
+      const sign = chg >= 0 ? "+" : "";
+      const baseSign = (q.sinceBasePct ?? 0) >= 0 ? "+" : "";
+      gridEl.innerHTML += `
+        <div class="card ${st.code}">
+          <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#94a3b8;margin-bottom:4px;">
+            <span>${j.layer}</span><span>#${j.code}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <div style="font-size:15px;font-weight:800;">${j.name}</div>
+            <div>
+              <span style="font-size:15px;font-weight:800;">¥${q.price ? q.price.toLocaleString() : "--"}</span>
+              <span class="${chg >= 0 ? 'up' : 'dn'}" style="font-size:11.5px;font-weight:700;margin-left:4px;">${sign}${chg}%</span>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+            <span style="font-size:10.5px;color:#94a3b8;">12月基準(¥${j.basePrice.toLocaleString()})比: ${baseSign}${q.sinceBasePct ?? 0}%</span>
+            ${makeSpark(q.sparkline, chg >= 0)}
+          </div>
+          <span class="status-pill">${st.label}</span>
+          <div style="font-size:10.5px;color:#eab308;margin-top:6px;">指値網：打診≤¥${j.targets.probe.toLocaleString()} / 本命≤¥${j.targets.core.toLocaleString()}</div>
+          <details>
+            <summary>▼ 13F裏付け・物理ボトルネック詳細</summary>
+            <div class="detail-body">
+              <div><b>[19人の巨匠接点]</b> ${j.guruLink}</div>
+              <div style="margin-top:4px;"><b>[構造的急所]</b> ${j.thesis}</div>
+            </div>
+          </details>
+        </div>`;
+    });
+  }
+  render();
+});
+</script>
+</body>
+</html>
 
