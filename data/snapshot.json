@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31 16:54 JST",
+  "updatedAt": "2026-12-31 20:48 JST",
   "regimeSummary": "換金売り警戒（実体・金ともに下落＝流動性収縮注意）",
   "us": {
     "FERG": {
@@ -47,7 +47,7 @@
       ],
       "status": {
         "code": "WAIT",
-        "label": "待機（打診まで -16.5%）"
+        "label": "待機（打診まで -14.2%）"
       },
       "sinceBasePct": 2.02
     },
@@ -66,7 +66,7 @@
       ],
       "status": {
         "code": "WAIT",
-        "label": "待機（打診まで -18.5%）"
+        "label": "待機（打診まで -15.6%）"
       },
       "sinceBasePct": -0.97
     },
@@ -85,7 +85,7 @@
       ],
       "status": {
         "code": "WAIT",
-        "label": "待機（打診まで -13.7%）"
+        "label": "待機（打診まで -12.0%）"
       },
       "sinceBasePct": 3.95
     },
@@ -104,7 +104,7 @@
       ],
       "status": {
         "code": "WAIT",
-        "label": "待機（打診まで -11.5%）"
+        "label": "待機（打診まで -10.3%）"
       },
       "sinceBasePct": 5.54
     },
@@ -123,7 +123,7 @@
       ],
       "status": {
         "code": "WAIT",
-        "label": "待機（打診まで -21.8%）"
+        "label": "待機（打診まで -17.9%）"
       },
       "sinceBasePct": 9.27
     },
@@ -142,7 +142,7 @@
       ],
       "status": {
         "code": "WAIT",
-        "label": "待機（打診まで -37.3%）"
+        "label": "待機（打診まで -10.1%）"
       },
       "sinceBasePct": 27.24
     },
@@ -161,7 +161,7 @@
       ],
       "status": {
         "code": "WAIT",
-        "label": "待機（打診まで -76.2%）"
+        "label": "待機（打診まで -43.2%）"
       },
       "sinceBasePct": 61.52
     },
@@ -180,7 +180,7 @@
       ],
       "status": {
         "code": "WAIT",
-        "label": "待機（打診まで -5.3%）"
+        "label": "待機（打診まで -5.0%）"
       },
       "sinceBasePct": -0.97
     },
@@ -199,7 +199,7 @@
       ],
       "status": {
         "code": "WAIT",
-        "label": "待機（打診まで -16.1%）"
+        "label": "待機（打診まで -13.9%）"
       },
       "sinceBasePct": 2.65
     },
@@ -218,7 +218,7 @@
       ],
       "status": {
         "code": "WAIT",
-        "label": "待機（打診まで -7.4%）"
+        "label": "待機（打診まで -6.9%）"
       },
       "sinceBasePct": 4.1
     }
