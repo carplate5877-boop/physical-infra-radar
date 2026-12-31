@@ -14,10 +14,10 @@ def judge_status(price: float, targets: dict) -> dict:
     return {"code": "CLIMAX", "label": "🚨 ③セリクラ点灯（防衛資金解禁枠）"}
   if price <= targets["core"]:
     return {"code": "CORE", "label": "🟠 ②本命圏内（信用投げ拾い）"}
- drop_pct = ((targets["probe"] - price) / price) * 100
-return {"code": "WAIT", "label": f"待機（打診まで {drop_pct:.1f}%）"}
-  gap_pct = ((price - targets["probe"]) / targets["probe"]) * 100
-  return {"code": "WAIT", "label": f"待機（打診まで -{gap_pct:.1f}%）"}
+  if price <= targets["probe"]:
+    return {"code": "PROBE", "label": "🟡 ①打診圏内（1株分割開始）"}
+  drop_pct = ((targets["probe"] - price) / price) * 100
+  return {"code": "WAIT", "label": f"待機（打診まで {drop_pct:.1f}%）"}
 
 
 def fetch_quote(yf_symbol: str, prev_entry: dict | None):
