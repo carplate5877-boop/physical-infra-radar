@@ -1,33 +1,33 @@
 {
-  "updatedAt": "2026-12-31 23:08 JST",
-  "regimeSummary": "換金売り警戒（実体・金ともに下落＝流動性収縮注意）",
+  "updatedAt": "2027-01-01 00:03 JST",
+  "regimeSummary": "通貨防衛・リスク回避優位（NEM買 / FERG軟調）",
   "us": {
     "FERG": {
-      "price": 238.9,
-      "prevClose": 241.8,
-      "changePct": -1.2,
+      "price": 235.88,
+      "prevClose": 238.9,
+      "changePct": -1.26,
       "sparkline": [
-        238.86,
         237.61,
         241.35,
         241.89,
         243.02,
         241.8,
-        238.9
+        238.9,
+        235.88
       ]
     },
     "NEM": {
-      "price": 104.77,
-      "prevClose": 106.37,
-      "changePct": -1.5,
+      "price": 107.39,
+      "prevClose": 104.77,
+      "changePct": 2.5,
       "sparkline": [
-        106.69,
         106.51,
         107.8,
         108.69,
         107.98,
         106.37,
-        104.77
+        104.77,
+        107.39
       ]
     }
   },
@@ -142,9 +142,9 @@
       ],
       "status": {
         "code": "WAIT",
-        "label": "待機（打診まで -28.8%）"
+        "label": "待機（打診まで -10.1%）"
       },
-      "sinceBasePct": 26.38
+      "sinceBasePct": 3.52
     },
     "4307": {
       "price": 7753.0,
@@ -161,9 +161,9 @@
       ],
       "status": {
         "code": "WAIT",
-        "label": "待機（打診まで -43.2%）"
+        "label": "待機（打診まで -14.2%）"
       },
-      "sinceBasePct": 61.52
+      "sinceBasePct": 6.12
     },
     "5713": {
       "price": 6212.0,
@@ -274,10 +274,10 @@
         7415.0
       ],
       "status": {
-        "code": "CLIMAX",
-        "label": "🚨 ③セリクラ点灯（防衛資金解禁枠）"
+        "code": "WAIT",
+        "label": "待機（打診まで -10.3%）"
       },
-      "sinceBasePct": -49.51
+      "sinceBasePct": 0.98
     },
     "1930": {
       "price": 1767.0,
