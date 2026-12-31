@@ -69,15 +69,15 @@
       "basePrice": 5070,
       "targets": { "probe": 4550, "core": 4185, "climax": 3825 }
     },
-    {
+       {
       "code": "4901",
       "yfSymbol": "4901.T",
       "name": "富士フイルムHD",
       "layer": "③ 物理記録・サイバー防衛",
       "guruLink": "テリー・スミス流の消耗品リピートモデル＋物理保管",
       "thesis": "XRXの一過性急騰と異なるLTO磁気テープ世界8割・複合機・先端半導体材料",
-      "basePrice": 3423,
-      "targets": { "probe": 3080, "core": 2770, "climax": 2460 }
+      "basePrice": 4179,
+      "targets": { "probe": 3890, "core": 3460, "climax": 3030 }
     },
     {
       "code": "4307",
@@ -86,9 +86,10 @@
       "layer": "③ 物理記録・サイバー防衛",
       "guruLink": "テリー・スミス保有Fortinet(削れない防衛IT)と同軸",
       "thesis": "銀証連携・共通BaaS停止・2027年3月暗号移行で不可欠な金融防衛インフラ",
-      "basePrice": 4800,
-      "targets": { "probe": 4400, "core": 4000, "climax": 3600 }
+      "basePrice": 7306,
+      "targets": { "probe": 6650, "core": 5950, "climax": 5250 }
     },
+
     {
       "code": "5713",
       "yfSymbol": "5713.T",
@@ -139,15 +140,15 @@
       "basePrice": 6456,
       "targets": { "probe": 5850, "core": 5250, "climax": 4650 }
     },
-    {
+       {
       "code": "7735",
       "yfSymbol": "7735.T",
       "name": "SCREEN HD",
       "layer": "⑤ テラファブ×富山・鏡像枠",
       "guruLink": "半導体全工程の3割を握る物理関所（スミス/クラーマン型装置独占）と同軸",
       "thesis": "【高岡SPEワークス】超純水を大量消費するウエハー洗浄装置世界首位。『水の壁』と呉西製造網の結晶",
-      "basePrice": 14685,
-      "targets": { "probe": 13300, "core": 11950, "climax": 10600 }
+      "basePrice": 7343,
+      "targets": { "probe": 6650, "core": 5980, "climax": 5300 }
     },
     {
       "code": "1930",
