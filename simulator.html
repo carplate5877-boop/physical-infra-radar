@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>物理ボトルネック依存解決コンソール | Terafab × Toyama OS</title>
+<style>
+  body { margin: 0; padding: 0; background: transparent; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; color: #f8fafc; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .wrap { background: #0b1120; border: 1px solid #1e293b; border-radius: 14px; padding: 16px; max-width: 860px; margin: 0 auto; box-sizing: border-box; }
+
+  /* ヘッダー＆環境変数 ENV バー */
+  .top-bar { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #1e293b; padding-bottom: 10px; margin-bottom: 12px; }
+  .badge { background: #38bdf8; color: #090d16; font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.04em; }
+  .env-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; background: #111827; border: 1px solid #1f2937; border-radius: 9px; padding: 9px 11px; margin-bottom: 12px; font-size: 11.5px; }
+  .env-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .cb-banner { border-radius: 8px; padding: 8px 11px; margin-bottom: 12px; font-size: 11.5px; font-weight: 700; line-height: 1.45; display: none; }
+  .cb-banner.caution { display: block; background: #1c1917; border: 1px solid #eab308; color: #fde047; }
+  .cb-banner.breaker { display: block; background: #2a1215; border: 1px solid #ef4444; color: #fca5a5; }
+
+  /* スケール引数スイッチ */
+  .arg-box { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; background: #0f172a; border: 1px solid #1e293b; border-radius: 9px; padding: 8px 11px; margin-bottom: 10px; }
+  .scale-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .scale-btn { background: #1e293b; border: 1px solid #334155; color: #cbd5e1; padding: 6px 11px; border-radius: 7px; font-size: 11.5px; font-weight: 800; cursor: pointer; transition: all 0.15s; }
+  .scale-btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; box-shadow: 0 0 10px rgba(56,189,248,0.25); }
+
+  /* メソッド選択＋一括ビルド */
+  .method-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 7px; margin-bottom: 12px; }
+  .m-btn { background: #111827; border: 1px solid #334155; color: #cbd5e1; border-radius: 8px; padding: 8px 9px; text-align: left; cursor: pointer; transition: all 0.15s; }
+  .m-btn:hover { border-color: #475569; }
+  .m-btn.active { background: #0c192c; border-color: #38bdf8; color: #fff; }
+  .m-btn.audit { background: #1e1b4b; border-color: #6366f1; color: #e0e7ff; }
+  .m-btn.audit.active { background: #312e81; border-color: #818cf8; color: #fff; }
+
+  /* 左右インスタンス対比コンソール */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .inst-card { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 11px 12px; }
+  .inst-card.tx { border-top: 3px solid #f97316; }
+  .inst-card.ty { border-top: 3px solid #38bdf8; }
+  .st-code { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 4px; margin: 4px 0 6px; }
+  .tx .st-code { background: rgba(249,115,22,0.15); color: #fdba74; border: 1px solid rgba(249,115,22,0.4); }
+  .ty .st-code { background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
+  .node-pin { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; color: #38bdf8; text-decoration: none; font-weight: 700; background: #0f172a; border: 1px solid #1e293b; padding: 2px 7px; border-radius: 999px; }
+  .node-pin:hover { border-color: #38bdf8; }
+
+  /* 資本フロー圧力計＆スリム銘柄行 */
+  .pressure-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; background: #111827; border: 1px solid #334155; border-radius: 8px; padding: 8px 12px; margin-bottom: 9px; font-size: 12px; }
+  .slim-list { display: flex; flex-direction: column; gap: 7px; }
+  .slim-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; background: #111827; border: 1px solid #1f2937; border-radius: 8px; padding: 9px 11px; }
+  .slim-row.primary { border-left: 3px solid #38bdf8; background: #0f1a2e; }
+  .slim-row.PROBE { border-color: #eab308; background: #1c1917; }
+  .slim-row.CORE { border-color: #f97316; background: #271711; }
+  .slim-row.CLIMAX { border-color: #ef4444; background: #2a1215; }
+  .role-tag { font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+  .role-tag.pri { background: #0284c7; color: #fff; }
+  .role-tag.bas { background: #1e293b; color: #94a3b8; }
+  .up { color: #4ade80; }
+  .dn { color: #f87171; }
+
+  /* Audit コンソールログ */
+  .audit-log { background: #070b14; border: 1px solid #1e293b; border-radius: 9px; padding: 11px 12px; margin-bottom: 10px; font-size: 11.5px; line-height: 1.65; color: #cbd5e1; }
+
+  .ftr { margin-top: 12px; padding-top: 10px; border-top: 1px solid #1e293b; font-size: 11px; color: #64748b; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav-a { color: #38bdf8; text-decoration: none; font-weight: 700; border: 1px solid #0284c7; padding: 4px 10px; border-radius: 6px; background: #0c192c; }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 12px; }
+    .compare-grid { grid-template-columns: 1fr; gap: 8px; }
+    .inst-card { padding: 9px 10px; }
+    .method-bar { grid-template-columns: 1fr 1fr; }
+    .m-btn.audit { grid-column: span 2; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <div>
+      <span class="badge mono">PHYSICAL COMPILER v2.0</span>
+      <div style="font-size:16px;font-weight:800;margin-top:5px;">AI物理ボトルネック依存解決コンソール（Terafab ⇔ 富山・入善）</div>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;" id="updated-at">スナップショット読込中...</div>
+  </div>
+
+  <!-- 環境変数 ENV（米国先行指標） -->
+  <div class="env-strip mono" id="env-strip"></div>
+  <div class="cb-banner" id="cb-banner"></div>
+
+  <!-- スケール引数スイッチ -->
+  <div class="arg-box">
+    <div style="font-size:12px;font-weight:800;color:#cbd5e1;">
+      <span class="mono" style="color:#38bdf8;">scale</span> 引数（演算・電力規模）：<span id="scale-sub" style="color:#94a3b8;font-weight:600;"></span>
+    </div>
+    <div class="scale-group" id="scale-group"></div>
+  </div>
+
+  <!-- 4つの抽象メソッド＋Full Audit -->
+  <div class="method-bar" id="method-bar"></div>
+
+  <!-- メイン出力ビュー -->
+  <div id="console-out"></div>
+
+  <div class="ftr">
+    <span>※株価・乖離率は同リポジトリの最新スナップショットから自動計算。売買推奨ではありません。</span>
+    <div class="nav-links">
+      <a class="nav-a" href="./index.html" target="_blank" rel="noopener">📡 14銘柄レーダー＆防衛チェッカー ↗</a>
+      <a class="nav-a" id="map-root-link" target="_blank" rel="noopener">🗺️ 3D地形・電力網マップ ↗</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const MAP_BASE = "https://" + "carplate5877-boop.github.io" + "/terafab-3d/";
+document.getElementById("map-root-link").href = MAP_BASE;
+
+// 銘柄コード → 3Dマップ共通nodeIdフォールバック
+const CODE_NODE = {
+  "6525": { id: "yatsuo", name: "八尾・砺波" },
+  "4021": { id: "fuchu", name: "婦中" },
+  "7735": { id: "takaoka", name: "高岡" },
+  "1930": { id: "nyuzen", name: "富山全域・入善" },
+  "9503": { id: "nyuzen", name: "黒部水系" },
+  "6617": { id: "nanto", name: "特高変電網" },
+  "4043": { id: "takaoka", name: "液冷・宇宙放熱" },
+  "5016": { id: "yatsuo", name: "光通信InP基板" },
+  "4183": { id: "fuchu", name: "EUV素材純化" },
+  "5020": { id: "nanto", name: "燃料・ナフサ源流" },
+  "8058": { id: "nanto", name: "LNG権益源流" },
+  "4901": { id: "nyuzen", name: "磁気テープ隔離" },
+  "4307": { id: "nyuzen", name: "金融防衛IT" },
+  "5713": { id: "nyuzen", name: "金・銅鉱山主権" }
+};
+
+let MASTER = null, SNAP = null, CHOKE = null;
+let curScale = "1GW";
+let curMethod = "silicon"; // または "AUDIT"
+let cbLevel = 0; // 0: Normal, 1: Caution (<0%), 2: CircuitBreaker (<=-1.0%)
+
+// 環境変数に応じた動的ターゲット選択（ポリモーフィズム）
+function getTargetInfo(targets) {
+  if (cbLevel === 2) {
+    return { price: targets.core, label: "②本命", modeName: "②本命ライン基準（CB発動中）" };
+  }
+  return { price: targets.probe, label: "①打診", modeName: "①打診ライン基準" };
+}
+
+function calcDistancePct(currPrice, targetPrice) {
+  // 負の値＝あと何%下落で到達、0以上＝すでに指値圏内到達！
+  return ((targetPrice - currPrice) / currPrice) * 100;
+}
+
+function evalCardStatus(price, targets) {
+  if (!price) return { code: "WAIT", badge: "取得待機" };
+  if (price <= targets.climax) return { code: "CLIMAX", badge: "🚨 ③セリクラ圏内" };
+  if (price <= targets.core) return { code: "CORE", badge: "🟠 ②本命圏内" };
+  if (price <= targets.probe) return { code: "PROBE", badge: "🟡 ①打診圏内" };
+  return { code: "WAIT", badge: null };
+}
+
+function notifyHeight() {
+  try {
+    const h = document.documentElement.scrollHeight;
+    window.parent.postMessage({ type: "sim-height", height: h }, "*");
+  } catch (e) {}
+}
+
+Promise.all([
+  fetch("./data/master.json?t=" + Date.now()).then(r => r.json()),
+  fetch("./data/snapshot.json?t=" + Date.now()).then(r => r.json()).catch(() => ({})),
+  fetch("./data/chokepoints.json?t=" + Date.now()).then(r => r.json())
+]).then(([master, snap, choke]) => {
+  MASTER = master; SNAP = snap; CHOKE = choke;
+  document.getElementById("updated-at").textContent = "株価同期: " + (snap.updatedAt || "未取得");
+
+  // ENV（FERG / NEM）と2段階サーキットブレーカー判定
+  const ferg = (snap.us && snap.us.FERG) || {};
+  const nem = (snap.us && snap.us.NEM) || {};
+  const fChg = Number(ferg.changePct ?? 0);
+  const nChg = Number(nem.changePct ?? 0);
+
+  if (fChg <= -1.0 && nChg <= -1.0) cbLevel = 2;
+  else if (fChg < 0 && nChg < 0) cbLevel = 1;
+  else cbLevel = 0;
+
+  document.getElementById("env-strip").innerHTML = `
+    <div class="env-item">
+      <span style="color:#94a3b8;">ENV.REAL_BUILD (FERG)</span>
+      <span><b>$${ferg.price ?? "--"}</b> <span class="${fChg >= 0 ? 'up' : 'dn'}">${fChg >= 0 ? '+' : ''}${fChg}%</span></span>
+    </div>
+    <div class="env-item">
+      <span style="color:#94a3b8;">ENV.FIAT_HEDGE (NEM)</span>
+      <span><b>$${nem.price ?? "--"}</b> <span class="${nChg >= 0 ? 'up' : 'dn'}">${nChg >= 0 ? '+' : ''}${nChg}%</span></span>
+    </div>`;
+
+  const cbEl = document.getElementById("cb-banner");
+  if (cbLevel === 2) {
+    cbEl.className = "cb-banner breaker";
+    cbEl.innerHTML = "🚨 CircuitBreaker 発動 (FERG ≤ -1.0% &amp; NEM ≤ -1.0%)：換金売り警戒レジームのため、全メソッドの参照ポインタを『①打診』から『②本命指値（core）』へ自動シフトしました。";
+  } else if (cbLevel === 1) {
+    cbEl.className = "cb-banner caution";
+    cbEl.innerHTML = "⚠️ RuntimeCaution (FERG &lt; 0% &amp; NEM &lt; 0%)：米実体・金ともに小幅軟調です。打診エントリー時は分割幅を抑えて慎重に待機してください。";
+  }
+
+  renderControls();
+  renderConsole();
+});
+
+function renderControls() {
+  const sg = document.getElementById("scale-group");
+  sg.innerHTML = "";
+  CHOKE.scales.forEach(s => {
+    if (s.id === curScale) document.getElementById("scale-sub").textContent = "— " + s.sub;
+    const b = document.createElement("button");
+    b.className = "scale-btn mono" + (curScale === s.id ? " active" : "");
+    b.textContent = s.label;
+    b.onclick = () => { curScale = s.id; renderControls(); renderConsole(); };
+    sg.appendChild(b);
+  });
+
+  const mb = document.getElementById("method-bar");
+  mb.innerHTML = "";
+  CHOKE.methods.forEach(m => {
+    const b = document.createElement("button");
+    b.className = "m-btn" + (curMethod === m.id ? " active" : "");
+    b.innerHTML = `<div class="mono" style="font-size:11px;color:#38bdf8;font-weight:800;">.${m.id}()</div><div style="font-size:11.5px;font-weight:700;margin-top:2px;">${m.title}</div>`;
+    b.onclick = () => { curMethod = m.id; renderControls(); renderConsole(); };
+    mb.appendChild(b);
+  });
+
+  const ab = document.createElement("button");
+  ab.className = "m-btn audit" + (curMethod === "AUDIT" ? " active" : "");
+  ab.innerHTML = `<div class="mono" style="font-size:11px;color:#a5b4fc;font-weight:800;">▶ compileAll()</div><div style="font-size:11.5px;font-weight:800;margin-top:2px;">全関所一括監査 Top3</div>`;
+  ab.onclick = () => { curMethod = "AUDIT"; renderControls(); renderConsole(); };
+  mb.appendChild(ab);
+}
+
+function renderSlimCard(j, roleType) {
+  const q = (SNAP.jp && SNAP.jp[j.code]) || {};
+  const price = q.price;
+  const chg = Number(q.changePct ?? 0);
+  const tInfo = getTargetInfo(j.targets);
+  const st = evalCardStatus(price, j.targets);
+  const node = CODE_NODE[j.code] || { id: "nyuzen", name: "北陸・物理関所" };
+
+  let distHtml = `<span style="color:#64748b;">株価未取得</span>`;
+  if (price) {
+    const dist = calcDistancePct(price, tInfo.price);
+    if (cbLevel === 2 && price <= j.targets.core) {
+      distHtml = `<span style="color:#fb923c;font-weight:800;">🎯 ${st.badge}（≤¥${tInfo.price.toLocaleString()} 到達!）</span>`;
+    } else if (cbLevel < 2 && st.badge) {
+      distHtml = `<span style="color:#fde047;font-weight:800;">🎯 ${st.badge}（${tInfo.label}¥${tInfo.price.toLocaleString()} 到達!）</span>`;
+    } else {
+      distHtml = `<span style="color:#cbd5e1;">${tInfo.label} <b>¥${tInfo.price.toLocaleString()}</b> まで あと <b style="color:#38bdf8;">${Math.abs(dist).toFixed(1)}%</b> 下落</span>`;
+    }
+  }
+
+  const rowCls = st.code !== "WAIT" ? st.code : (roleType === "PRIMARY" ? "primary" : "");
+  const roleBadge = roleType === "PRIMARY"
+    ? `<span class="role-tag pri">⚡ ${curScale} 主役関所</span>`
+    : (roleType === "TOP" ? `<span class="role-tag pri">🏆 最小抵抗 Top</span>` : `<span class="role-tag bas">基底稼働</span>`);
+
+  return `
+    <div class="slim-row ${rowCls}">
+      <div style="min-width:210px;flex:1;">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          ${roleBadge}
+          <span style="font-size:13.5px;font-weight:800;">${j.name}</span>
+          <span class="mono" style="font-size:11px;color:#94a3b8;">#${j.code}</span>
+          <a class="node-pin" href="${MAP_BASE}#node=${node.id}" target="_blank" rel="noopener">📍 ${node.name} ↗</a>
+        </div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:3px;">${j.thesis}</div>
+      </div>
+      <div style="text-align:right;min-width:175px;">
+        <div>
+          <span style="font-size:14.5px;font-weight:800;">¥${price ? price.toLocaleString() : "--"}</span>
+          <span class="${chg >= 0 ? 'up' : 'dn'}" style="font-size:11.5px;font-weight:700;margin-left:4px;">${chg >= 0 ? '+' : ''}${chg}%</span>
+        </div>
+        <div style="font-size:11px;margin-top:2px;">${distHtml}</div>
+      </div>
+    </div>`;
+}
+
+function renderConsole() {
+  const out = document.getElementById("console-out");
+  const jpMap = Object.fromEntries(MASTER.jpTargets.map(j => [j.code, j]));
+
+  // ▶ compileAll() 一括監査モード
+  if (curMethod === "AUDIT") {
+    const valid = MASTER.jpTargets.map(j => {
+      const q = (SNAP.jp && SNAP.jp[j.code]) || {};
+      if (typeof q.price !== "number" || q.price <= 0) return null;
+      const tInfo = getTargetInfo(j.targets);
+      const dist = calcDistancePct(q.price, tInfo.price);
+      return { j, price: q.price, dist, tInfo };
+    }).filter(Boolean).sort((a, b) => b.dist - a.dist); // 大きい順（＋到達済が先頭、マイナス小が次点）
+
+    const top3 = valid.slice(0, 3);
+    const modeLabel = cbLevel === 2 ? "②本命指値（core）までの最小距離順" : "①打診指値（probe）までの最小距離順";
+
+    out.innerHTML = `
+      <div class="audit-log mono">
+        <div>&gt; Running <b style="color:#38bdf8;">PhysicalNode.compileAll("${curScale}")</b> ...</div>
+        <div>&gt; [1/4] requirePower(${curScale}) ........ <span style="color:#4ade80;">RESOLVED</span> (北陸特高・水力・資源源流)</div>
+        <div>&gt; [2/4] requireWaterThermal(${curScale}) . <span style="color:#4ade80;">RESOLVED</span> (超純水洗浄・7℃冷熱・窒化アルミ放熱)</div>
+        <div>&gt; [3/4] requireSilicon(${curScale}) ...... <span style="color:#4ade80;">MIRROR_CALLED</span> (八尾成膜・婦中露光材・光通信InP)</div>
+        <div>&gt; [4/4] requireGovernance(${curScale}) ... <span style="color:#fde047;">TYPE_CHECKED</span> (入善SPC排除・磁気隔離・金銅鉱山)</div>
+        <div style="margin-top:4px;color:#a5b4fc;">&gt; 監査完了：全${valid.length}銘柄から <b>${modeLabel}</b> で最小抵抗ルート Top 3 を抽出しました。</div>
+      </div>
+      <div class="slim-list">${top3.map(x => renderSlimCard(x.j, "TOP")).join("")}</div>`;
+    setTimeout(notifyHeight, 50);
+    return;
+  }
+
+  // 個別メソッド実行モード
+  const mObj = CHOKE.methods.find(m => m.id === curMethod);
+  const sc = mObj.scales[curScale];
+  const allCodes = [...sc.primary, ...sc.base];
+
+  // Layer Pressure（OR条件割り込み付き平均乖離率）の算出
+  let sumDist = 0, cnt = 0, hasTriggered = false;
+  allCodes.forEach(c => {
+    const j = jpMap[c];
+    const q = (SNAP.jp && SNAP.jp[c]) || {};
+    if (j && typeof q.price === "number" && q.price > 0) {
+      const tInfo = getTargetInfo(j.targets);
+      const d = calcDistancePct(q.price, tInfo.price);
+      sumDist += d;
+      cnt++;
+      if (d >= 0) hasTriggered = true;
+    }
+  });
+
+  const avgDist = cnt > 0 ? (sumDist / cnt) : null;
+  let pressLabel = "⚪ 株価データ待機中";
+  if (avgDist !== null) {
+    if (hasTriggered || avgDist >= -5.0) {
+      pressLabel = `<span style="color:#4ade80;font-weight:800;">🟢 割安放置・迎撃接近</span>（${hasTriggered ? '指値圏到達銘柄あり！ / ' : ''}平均あと ${Math.max(0, Math.abs(avgDist)).toFixed(1)}%）`;
+    } else if (avgDist >= -15.0) {
+      pressLabel = `<span style="color:#fde047;font-weight:800;">🟡 均衡巡航・押し目待機</span>（平均あと ${Math.abs(avgDist).toFixed(1)}% 下落で到達）`;
+    } else {
+      pressLabel = `<span style="color:#f87171;font-weight:800;">🔴 過熱・資本集中レイヤー</span>（高値追い厳禁 / 平均あと ${Math.abs(avgDist).toFixed(1)}%）`;
+    }
+  }
+
+  const cardsHtml = [
+    ...sc.primary.map(c => jpMap[c] ? renderSlimCard(jpMap[c], "PRIMARY") : ""),
+    ...sc.base.map(c => jpMap[c] ? renderSlimCard(jpMap[c], "BASE") : "")
+  ].join("");
+
+  out.innerHTML = `
+    <div class="compare-grid">
+      <div class="inst-card tx">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span class="mono" style="font-size:11.5px;font-weight:800;color:#fb923c;">Instance A: Terafab_Texas</span>
+          <a class="node-pin" href="${MAP_BASE}#node=${sc.texas.nodeId}" target="_blank" rel="noopener">📍 ${sc.texas.nodeLabel} ↗</a>
+        </div>
+        <span class="st-code mono">${sc.texas.status}</span>
+        <div style="font-size:11.5px;color:#cbd5e1;line-height:1.5;">${sc.texas.desc}</div>
+      </div>
+      <div class="inst-card ty">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span class="mono" style="font-size:11.5px;font-weight:800;color:#38bdf8;">Instance B: Toyama_Nyuzen</span>
+          <a class="node-pin" href="${MAP_BASE}#node=${sc.toyama.nodeId}" target="_blank" rel="noopener">📍 ${sc.toyama.nodeLabel} ↗</a>
+        </div>
+        <span class="st-code mono">${sc.toyama.status}</span>
+        <div style="font-size:11.5px;color:#cbd5e1;line-height:1.5;">${sc.toyama.desc}</div>
+      </div>
+    </div>
+
+    <div class="pressure-bar">
+      <span class="mono" style="font-weight:800;color:#94a3b8;">Layer Pressure [${cbLevel === 2 ? '②本命基準' : '①打診基準'}]:</span>
+      <span>${pressLabel}</span>
+    </div>
+
+    <div class="slim-list">${cardsHtml}</div>`;
+
+  setTimeout(notifyHeight, 50);
+}
+</script>
+</body>
+</html>
