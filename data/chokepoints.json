@@ -1,0 +1,229 @@
+{
+  "scales": [
+    { "id": "100MW", "label": "100MW", "sub": "地域DC・扇状地直結級" },
+    { "id": "1GW", "label": "1GW", "sub": "南砺GX・ハイパースケール級" },
+    { "id": "1TW", "label": "1TW", "sub": "テラファブ・軌道射出級" }
+  ],
+  "methods": [
+    {
+      "id": "power",
+      "signature": "requirePower(scale)",
+      "title": "電力・特高受変電の関所",
+      "scales": {
+        "100MW": {
+          "texas": {
+            "status": "WARN: ERCOT_QUEUE_STALL",
+            "nodeId": "grimes",
+            "nodeLabel": "テキサス系統待機列",
+            "desc": "既存グリッドへ接続申請するもERCOT審査待機列で数年足止め。系統増強費用の住民転嫁を巡り摩擦発生。"
+          },
+          "toyama": {
+            "status": "OK: DIRECT_HYDRO_77KV",
+            "nodeId": "nyuzen",
+            "nodeLabel": "入善変電所・黒東第二",
+            "desc": "黒部水力網と66kV/77kV特高変電へ直結。北陸の現場施工網により自営線・受変電を低摩擦で即座にコンパイル。"
+          },
+          "primary": ["9503", "1930"],
+          "base": []
+        },
+        "1GW": {
+          "texas": {
+            "status": "FORCE: OFFGRID_GAS_CAPEX",
+            "nodeId": "grimes",
+            "nodeLabel": "グライムズ郡旧石炭火力跡",
+            "desc": "系統接続を断念し旧石炭火力居抜き＋約28億ドルの自前ガスタービン・大型蓄電池を強行調達。特高変圧器が世界的に枯渇。"
+          },
+          "toyama": {
+            "status": "OK: HYBRID_SUBSTATION_GX",
+            "nodeId": "nanto",
+            "nodeLabel": "上飯野43ha・南砺GX構想",
+            "desc": "3km圏LNGバルブ局オンサイト電源で先行起動しつつ、納期2〜3年待ちの特高変圧器と黒部ベースロード電源へ統合。"
+          },
+          "primary": ["6617"],
+          "base": ["9503", "1930"]
+        },
+        "1TW": {
+          "texas": {
+            "status": "OVERFLOW: ORBITAL_ESCAPE",
+            "nodeId": "grimes",
+            "nodeLabel": "Starship軌道太陽光射出",
+            "desc": "地上の全送電網がパンク。地上ファブをオフグリッド化石燃料で回しつつ、演算の80%を宇宙太陽光へ逃がす極限構成へ。"
+          },
+          "toyama": {
+            "status": "OK: ENERGY_SOURCE_FORTRESS",
+            "nodeId": "nyuzen",
+            "nodeLabel": "北陸水力×資源権益母艦",
+            "desc": "地上マザー工場群を無停電で支える水力・原発に加え、オフグリッド時代の上流LNG権益・製油ナフサ基盤が最終勝者に。"
+          },
+          "primary": ["5020", "8058"],
+          "base": ["9503", "6617", "1930"]
+        }
+      }
+    },
+    {
+      "id": "water_thermal",
+      "signature": "requireWaterThermal(scale)",
+      "title": "超純水・熱力学の関所",
+      "scales": {
+        "100MW": {
+          "texas": {
+            "status": "WARN: CHILLER_POWER_PENALTY",
+            "nodeId": "grimes",
+            "nodeLabel": "テキサス高温空冷・チラー",
+            "desc": "外気温40℃超の環境下でチラー冷凍機が電力を大量消費。地下水汲み上げ制限により冷却水の確保コストが急騰。"
+          },
+          "toyama": {
+            "status": "OK: ALLUVIAL_FAN_12C",
+            "nodeId": "nyuzen",
+            "nodeLabel": "黒部川扇状地・深層水7℃",
+            "desc": "年平均10〜13℃の扇状地伏流水と深層水冷熱を活用。チラーレス熱交換後の温水を冬期の消雪パイプ・農業へカスケード還元。"
+          },
+          "primary": ["7735"],
+          "base": []
+        },
+        "1GW": {
+          "texas": {
+            "status": "FORCE: ZLD_RECYCLE_MANDATE",
+            "nodeId": "grimes",
+            "nodeLabel": "貯水池＋ZLD完全水再生",
+            "desc": "地下水使用禁止に伴い巨大貯水池とZLD（無排水再生）設備を強制建設。半導体洗浄と液冷配管のコストが跳ね上がる。"
+          },
+          "toyama": {
+            "status": "OK: ULTRAPURE_CLEAN_HUB",
+            "nodeId": "takaoka",
+            "nodeLabel": "高岡SPEワークス×液冷放熱",
+            "desc": "超純水を大量消費するウエハー洗浄装置の世界首位拠点（高岡）と高純度放熱素材が直結。水と熱の物理制約を同時突破。"
+          },
+          "primary": ["4043"],
+          "base": ["7735"]
+        },
+        "1TW": {
+          "texas": {
+            "status": "PARADOX: VACUUM_NO_CONVECTION",
+            "nodeId": "grimes",
+            "nodeLabel": "軌道上・真空放射冷却の壁",
+            "desc": "水不足から宇宙へ逃げた瞬間、真空ゆえに対流冷却（空冷・水冷）がゼロになる熱力学パラドックスに激突。高熱伝導放熱基板が絶対条件に。"
+          },
+          "toyama": {
+            "status": "OK: RADIATIVE_NITRIDE_MONOPOLY",
+            "nodeId": "takaoka",
+            "nodeLabel": "地上超純水洗浄×宇宙放熱材",
+            "desc": "宇宙衛星の赤外線放射冷却に不可欠な高純度窒化アルミ（世界7割）と地上マザー洗浄装置へ、宇宙逃亡組からの発注が強制還流。"
+          },
+          "primary": ["4043", "7735"],
+          "base": []
+        }
+      }
+    },
+    {
+      "id": "silicon",
+      "signature": "requireSilicon(scale)",
+      "title": "微細化成膜・露光材の関所",
+      "scales": {
+        "100MW": {
+          "texas": {
+            "status": "WARN: EXTERNAL_FOUNDRY_WAIT",
+            "nodeId": "grimes",
+            "nodeLabel": "外部ファウンドリ割当待ち",
+            "desc": "既存AIチップの調達競争に巻き込まれ納期遅延。自前ファブを持たない段階ではサプライチェーン上流の価格決定権ゼロ。"
+          },
+          "toyama": {
+            "status": "OK: MOTHER_MATERIAL_READY",
+            "nodeId": "fuchu",
+            "nodeLabel": "婦中マザー工場（露光・平坦化材）",
+            "desc": "世界中のどのファウンドリが勝っても必ず消費される反射防止膜(ARC)とターゲット材を富山の水・電力基盤から安定供給。"
+          },
+          "primary": ["4021"],
+          "base": []
+        },
+        "1GW": {
+          "texas": {
+            "status": "FORCE: FAB_TOOL_DEPENDENCY",
+            "nodeId": "grimes",
+            "nodeLabel": "テラファブ成膜・露光ライン建設",
+            "desc": "月産数十万枚の自前ファブ建設に着手するが、GAA(2nm/1.4nm)とHBM多層積層のバッチ式ALD成膜・特殊化学材は米国単独で自給不能。"
+          },
+          "toyama": {
+            "status": "OK: MIRROR_CALL_YATSUO_FUCHU",
+            "nodeId": "yatsuo",
+            "nodeLabel": "八尾・砺波(成膜)×婦中(ARC材)",
+            "desc": "テキサスが装置を並べるほど、八尾・砺波のバッチ成膜装置と婦中の先端露光材料メソッドが鏡像（ミラー）として強制コールされる。"
+          },
+          "primary": ["6525", "5016"],
+          "base": ["4021"]
+        },
+        "1TW": {
+          "texas": {
+            "status": "PARADOX: SPACE_OPTICS_14A",
+            "nodeId": "grimes",
+            "nodeLabel": "宇宙用D3チップ＆衛星間レーザー",
+            "desc": "軌道上データセンター間の真空レーザー光通信と極限省電力チップが必要となり、InP化合物基板とEUVペリクルのボトルネックが極大化。"
+          },
+          "toyama": {
+            "status": "OK: IOWN_PHOTONICS_MOTHER",
+            "nodeId": "yatsuo",
+            "nodeLabel": "光電融合×先端素材マザー拠点",
+            "desc": "宇宙光通信用InP基板・EUVペリクル・次世代ALD成膜まで、軌道上の心臓部を地上で最も確実に製造する母星サプライヤーとして独占深化。"
+          },
+          "primary": ["5016", "4183"],
+          "base": ["6525", "4021"]
+        }
+      }
+    },
+    {
+      "id": "governance",
+      "signature": "requireGovernance(scale)",
+      "title": "契約・SPC隔離・主権の関所",
+      "scales": {
+        "100MW": {
+          "texas": {
+            "status": "ERROR: SPC_30DAY_EXIT_FRICTION",
+            "nodeId": "grimes",
+            "nodeLabel": "ダミー法人買収・30日撤退条項",
+            "desc": "単体SPCと秘密保持・30日前通知撤退条項で責任隔離を図るが、情報公開差し止め訴訟や地域反発によりリーガル摩擦コストが増大。"
+          },
+          "toyama": {
+            "status": "TYPE_CHECK: NYUZEN_TRUST_LOCK",
+            "nodeId": "nyuzen",
+            "nodeLabel": "入善土地改良区(3,680名)型チェック",
+            "desc": "親会社連帯保証・原状回復デポジット信託・水利権合意を欠くペーパーSPCをコンパイルエラーで排除。通過した実業連合には永続低摩擦環境を付与。"
+          },
+          "primary": ["4307"],
+          "base": []
+        },
+        "1GW": {
+          "texas": {
+            "status": "WARN: REFI_WALL_CYBER_EXPOSURE",
+            "nodeId": "grimes",
+            "nodeLabel": "2027年SPC借換壁＆サイバー標的化",
+            "desc": "高金利下でのSPC二重レバレッジ借り換え圧力と、巨大演算拠点に対するランサムウェア・国家級サイバー攻撃リスクが顕在化。"
+          },
+          "toyama": {
+            "status": "OK: AIRGAP_TAPE_DEFENSE_IT",
+            "nodeId": "nyuzen",
+            "nodeLabel": "物理オフライン磁気隔離×防衛IT",
+            "desc": "ネットワークから物理切断されたLTO磁気テープ保管（世界8割）と2027年暗号移行を担う金融防衛ITにより、データ主権を物理層で死守。"
+          },
+          "primary": ["4901"],
+          "base": ["4307"]
+        },
+        "1TW": {
+          "texas": {
+            "status": "CRITICAL: FIAT_CAPEX_DILUTION",
+            "nodeId": "grimes",
+            "nodeLabel": "数千億ドルCAPEXと通貨希薄化",
+            "desc": "国家予算級のインフラ投資と電力補助に伴う財政膨張・法定通貨の購買力希薄化。ペーパー資産だけでは長期の購買力維持が困難に。"
+          },
+          "toyama": {
+            "status": "OK: HARD_ASSET_MINE_SOVEREIGN",
+            "nodeId": "nyuzen",
+            "nodeLabel": "自前金・銅鉱山×地域インフラ主権",
+            "desc": "電線・変圧器に不可欠な現物銅と通貨防衛の金を自前鉱山権益で保有。入善モデルの土地・水主権と並び、インフレ耐性の最終金庫が完成。"
+          },
+          "primary": ["5713"],
+          "base": ["4901", "4307"]
+        }
+      }
+    }
+  ]
+}
