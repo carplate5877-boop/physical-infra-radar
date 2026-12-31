@@ -3,22 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>物理インフラ主権・動的監視レーダー</title>
+<title>19人の巨匠13F × 富山・テラファブ物理主権ボード</title>
 <style>
   body { margin: 0; padding: 0; background: transparent; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; color: #f8fafc; }
-  .wrap { background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 24px 16px 18px; max-width: 860px; margin: 0 auto; box-sizing: border-box; }
-  .hdr { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #1e293b; padding-bottom: 12px; margin-bottom: 14px; }
-  .tag { background: #eab308; color: #0f172a; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
+  .wrap { background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 18px; max-width: 860px; margin: 0 auto; box-sizing: border-box; }
+  .hdr { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #1e293b; padding-bottom: 12px; margin-bottom: 14px; }
+  .tag { background: #eab308; color: #0f172a; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 4px; display: inline-block; }
   .upd { font-size: 11px; color: #94a3b8; }
+  /* モード切替スイッチ */
+  .mode-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; background: #111827; padding: 6px; border-radius: 10px; border: 1px solid #1e293b; }
+  .mode-btn { padding: 9px 10px; border-radius: 7px; border: none; font-size: 12.5px; font-weight: 800; cursor: pointer; background: transparent; color: #94a3b8; transition: all 0.15s; }
+  .mode-btn.active { background: #0284c7; color: #fff; box-shadow: 0 2px 8px rgba(2,132,199,0.35); }
   /* 上部：米国先行指標バー */
-  .macro-box { background: #111827; border: 1px solid #334155; border-radius: 10px; padding: 12px; margin-bottom: 16px; }
+  .macro-box { background: #111827; border: 1px solid #334155; border-radius: 10px; padding: 12px; margin-bottom: 14px; }
   .regime { font-size: 12px; font-weight: 700; color: #38bdf8; margin-bottom: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
   .us-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
   .us-item { background: #1e293b; border-radius: 8px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  /* フィルター＆日本株カード */
+  /* クラス絞り込みタブ（スマホ上部固定） */
   .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; position: sticky; top: 0; background: #0f172a; padding: 8px 0; z-index: 10; border-bottom: 1px solid #1e293b; }
-  .tab { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; }
+  .tab { padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; display: inline-flex; align-items: center; gap: 4px; }
   .tab.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .new-badge { background: #eab308; color: #0f172a; font-size: 9.5px; font-weight: 900; padding: 1px 5px; border-radius: 4px; }
+  /* 株価カード */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
   .card { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 12px; transition: border-color 0.15s; }
   .card.PROBE { border-color: #eab308; background: #1c1917; }
@@ -30,14 +36,26 @@
   details summary { list-style: none; cursor: pointer; font-size: 11px; color: #38bdf8; margin-top: 8px; font-weight: 600; }
   details summary::-webkit-details-marker { display: none; }
   .detail-body { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #334155; font-size: 11.5px; color: #cbd5e1; line-height: 1.5; }
+  /* モードB：防衛チェックリスト */
+  .chk-subbar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .chk-tab { flex: 1; min-width: 200px; padding: 8px 12px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .chk-tab.active { background: #eab308; color: #0f172a; border-color: #facc15; }
+  .score-box { background: #111827; border: 1px solid #334155; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+  .chk-item { display: flex; gap: 10px; align-items: flex-start; background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 12px; margin-bottom: 9px; cursor: pointer; transition: border-color 0.15s; }
+  .chk-item:hover { border-color: #334155; }
+  .chk-item.checked { border-color: #38bdf8; background: #0c192c; }
+  .chk-item input { margin-top: 3px; transform: scale(1.2); accent-color: #0284c7; cursor: pointer; }
+  .ftr { margin-top: 14px; padding-top: 10px; border-top: 1px solid #1e293b; font-size: 11px; color: #64748b; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .map-link { color: #38bdf8; text-decoration: none; font-weight: 700; border: 1px solid #0284c7; padding: 5px 11px; border-radius: 6px; background: #0c192c; transition: background 0.15s; }
+  .map-link:hover { background: #0284c7; color: #fff; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hdr">
     <div>
-      <span class="tag">LIVE SNAPSHOT RADAR</span>
-      <div style="font-size:17px;font-weight:800;margin-top:6px;">19人の巨匠13F × 物理インフラ迎撃ダッシュボード</div>
+      <span class="tag">LIVE SNAPSHOT &amp; DEFENSE</span>
+      <div style="font-size:16.5px;font-weight:800;margin-top:6px;">19人の巨匠13F × 富山・テラファブ物理主権ボード</div>
     </div>
     <div class="upd" id="updated-at">データ読込中...</div>
   </div>
@@ -50,15 +68,119 @@
     <div class="us-bar" id="us-bar"></div>
   </div>
 
-  <div class="tabs" id="tabs"></div>
-  <div class="grid" id="jp-grid"></div>
+  <div class="mode-bar">
+    <button class="mode-btn active" id="btn-radar" onclick="switchMode('radar')">📡 株価迎撃レーダー（14銘柄）</button>
+    <button class="mode-btn" id="btn-defense" onclick="switchMode('defense')">🛡️ 防衛チェックリスト（個人／自治体）</button>
+  </div>
 
-  <div style="margin-top:14px;padding-top:10px;border-top:1px solid #1e293b;font-size:11px;color:#64748b;">
-    ※記事執筆時点（2026年12月基準値）と閲覧当日の終値スナップショットを比較表示しています。特定銘柄の売買推奨ではありません。
+  <!-- モードA：株価レーダー -->
+  <div id="view-radar">
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="jp-grid"></div>
+  </div>
+
+  <!-- モードB：防衛チェッカー -->
+  <div id="view-defense" style="display:none;">
+    <div class="chk-subbar">
+      <button class="chk-tab active" id="sub-inv" onclick="switchChk('investor')">👤 個人投資家用：ポートフォリオ防衛（5項目）</button>
+      <button class="chk-tab" id="sub-mun" onclick="switchChk('municipal')">🏛️ 自治体・地域用：DC誘致・SPC防衛（5項目）</button>
+    </div>
+    <div class="score-box" id="score-box"></div>
+    <div id="chk-list"></div>
+  </div>
+
+  <div class="ftr">
+    <span>※2026年12月基準値と閲覧当日の終値を比較表示。特定銘柄の売買推奨ではありません。</span>
+    <a class="map-link" id="map-link" target="_blank" rel="noopener">🗺️ TERAFAB × 富山 3Dマップを開く ↗</a>
   </div>
 </div>
 
 <script>
+// 3Dマップへの相互リンク（自動変換防止のため動的生成）
+document.getElementById("map-link").href = "https://" + "carplate5877-boop.github.io" + "/terafab-3d/";
+
+const DEFENSE_DATA = {
+  investor: {
+    verdicts: [
+      { max: 2, col: "#f87171", title: "🚨 ステップ1：リスク遮断フェーズ（ペーパー清算警戒）", desc: "高レバレッジまたは高LTV商品の被弾圏内です。新規買付の前に、信用建玉の解消と利益超過分配型REIT・ファンドの見直しを最優先してください。" },
+      { max: 4, col: "#eab308", title: "🟡 ステップ2：キャッシュ基盤構築フェーズ", desc: "防衛骨格は固まっています。無リスク現金（または個人向け国債）30〜50%を死守し、高値追いを封印して『①打診ライン』への下落を静観します。" },
+      { max: 5, col: "#4ade80", title: "🟢 ステップ3：物理主権・迎撃態勢完了", desc: "レバレッジとSPCの罠から完全に隔離されています。総悲観の暴落日に『物理の関所』を現物で拾う指値網だけを維持してください。" }
+    ],
+    items: [
+      { t: "1. 期限付きレバレッジの完全排除", risk: "信用取引・先物など返済期限付きポジションを保有", act: "信用枠を閉じ、すべて現物資産（NISA・特定口座の1株分割買付）へ移行する。" },
+      { t: "2. 投資対象の物理性・有形資産裏付け", risk: "収益基盤が『期待PER』や評価益のみのソフト・テーマ株頼み", act: "PBR・配当・実物工場・インフラ資産の裏付けがある実体株へ再配分する。" },
+      { t: "3. SPC二重レバレッジ・利益超過分配の回避", risk: "2027年借り換え満期・変動金利に弱いDC特化型REIT等を保有", act: "見せかけの分配金商品を縮小し、インフラ直接所有企業（現物株）へ移す。" },
+      { t: "4. 防衛キャッシュ30〜50%の常時温存", risk: "資金のほぼ全額がリスク資産にロックされ暴落時に動けない", act: "現金・個人向け国債を30〜50%常時保持し、セリクラ点灯枠まで温存する。" },
+      { t: "5. 『物理の関所（代替不能ボトルネック）』への集中", risk: "参入障壁の低い汎用サービスを高値で追いかけている", act: "変圧器・水力直結・超純水洗浄・先端素材・資源権益の独占企業を指値で待つ。" }
+    ]
+  },
+  municipal: {
+    verdicts: [
+      { max: 2, col: "#f87171", title: "🚨 収奪・廃墟化リスク極大（SPC倒産隔離の死角あり）", desc: "単体SPCによる『水と電力の食い逃げ・撤退後の廃墟放置』を許す危険な状態です。親会社連帯保証と事前デポジットの条例化が急務です。" },
+      { max: 4, col: "#eab308", title: "🟡 制度防壁の補強段階", desc: "基本審査は機能していますが、着工前の原状回復信託または排熱の地域還元協定を明文化し、30日前通知での無責任撤退を塞ぐ必要があります。" },
+      { max: 5, col: "#4ade80", title: "🟢 富山・入善モデル（地域インフラ主権確立）", desc: "ペーパーSPCが自然淘汰され、土地改良区・地元施工網と長期共生できる優良実業連合のみが参入可能な要塞基準です。" }
+    ],
+    items: [
+      { t: "1. SPC（特別目的会社）の倒産隔離突破", risk: "単体SPCのみの契約で、事業不振時に親会社が責任遮断・撤退可能", act: "開発母体・親会社との直接的な連帯保証・環境防衛協定がない案件は不許可とする。" },
+      { t: "2. 送変電・特高増強費用の事業者100%負担", risk: "変電所・送電網の増強費用や電力逼迫コストが地域住民へ転嫁", act: "変圧器更新・自営線敷設などの系統増強費用を事業者全額負担として協定化する。" },
+      { t: "3. 水利権・土地改良区合意と排熱カスケード", risk: "地下水の無秩序採取や温排水垂れ流しによる水脈・農業被害", act: "土地改良区・地元管工事網と連携し、密閉循環＋消雪パイプ・農業・養殖還元を義務化。" },
+      { t: "4. 着工前の『撤退・原状回復基金』強制信託", risk: "撤退後に巨大建屋の解体費・除染費が自治体へ押し付けられる", act: "着工前に『撤退原状回復デポジット』を信託口座へ事前拠出させることを認可条件化。" },
+      { t: "5. 災害時の非常用電源・備蓄燃料の地域開放", risk: "税優遇のみ享受し、災害時の地域BCP・避難支援に寄与しない", act: "震災・停電時の緊急電源開放・燃料備蓄共有・地元企業の優先保守協定を締結する。" }
+    ]
+  }
+};
+
+let chkMode = "investor";
+const chkState = { investor: [false,false,false,false,false], municipal: [false,false,false,false,false] };
+
+function switchMode(m) {
+  document.getElementById("view-radar").style.display = m === "radar" ? "block" : "none";
+  document.getElementById("view-defense").style.display = m === "defense" ? "block" : "none";
+  document.getElementById("btn-radar").classList.toggle("active", m === "radar");
+  document.getElementById("btn-defense").classList.toggle("active", m === "defense");
+}
+
+function switchChk(sub) {
+  chkMode = sub;
+  document.getElementById("sub-inv").classList.toggle("active", sub === "investor");
+  document.getElementById("sub-mun").classList.toggle("active", sub === "municipal");
+  renderChecklist();
+}
+
+function toggleItem(idx) {
+  chkState[chkMode][idx] = !chkState[chkMode][idx];
+  renderChecklist();
+}
+
+function renderChecklist() {
+  const cfg = DEFENSE_DATA[chkMode];
+  const arr = chkState[chkMode];
+  const score = arr.filter(Boolean).length;
+  const v = cfg.verdicts.find(x => score <= x.max);
+
+  document.getElementById("score-box").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+      <span style="font-size:13.5px;font-weight:800;color:${v.col};">${v.title}</span>
+      <span style="font-size:12px;font-weight:800;background:#1e293b;padding:3px 10px;border-radius:999px;">達成度：${score} / 5</span>
+    </div>
+    <div style="font-size:11.5px;color:#cbd5e1;line-height:1.55;margin-top:6px;">${v.desc}</div>`;
+
+  const listEl = document.getElementById("chk-list");
+  listEl.innerHTML = "";
+  cfg.items.forEach((it, i) => {
+    const on = arr[i];
+    listEl.innerHTML += `
+      <div class="chk-item ${on ? 'checked' : ''}" onclick="toggleItem(${i})">
+        <input type="checkbox" ${on ? "checked" : ""} onclick="event.stopPropagation();toggleItem(${i});">
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:800;color:#f8fafc;">${it.t}</div>
+          <div style="font-size:11px;color:#f87171;margin-top:3px;">⚠️ 危険兆候：${it.risk}</div>
+          <div style="font-size:11.5px;color:#93c5fd;margin-top:3px;">🛡️ 防衛策：${it.act}</div>
+        </div>
+      </div>`;
+  });
+}
+
 function makeSpark(arr, isUp) {
   if (!arr || arr.length < 2) return "";
   const min = Math.min(...arr), max = Math.max(...arr);
@@ -72,14 +194,25 @@ function makeSpark(arr, isUp) {
   return `<svg width="66" height="24" viewBox="0 0 66 24"><polyline fill="none" stroke="${col}" stroke-width="2" points="${pts}"/></svg>`;
 }
 
+function resolveStatus(price, targets, snapStatus) {
+  if (snapStatus && snapStatus.code) return snapStatus;
+  if (!price) return { code: "WAIT", label: "次回バッチ取得待機中" };
+  if (price <= targets.climax) return { code: "CLIMAX", label: "🚨 ③ セリクラ圏突入（最終防衛ライン）" };
+  if (price <= targets.core) return { code: "CORE", label: "🟠 ② 本命圏到達（段階的買付）" };
+  if (price <= targets.probe) return { code: "PROBE", label: "🟡 ① 打診圏到達（単元未満・分割開始）" };
+  const dropPct = (((targets.probe - price) / price) * 100).toFixed(1);
+  return { code: "WAIT", label: `待機（打診まで ${dropPct}%）` };
+}
+
+renderChecklist();
+
 Promise.all([
   fetch("./data/master.json?t=" + Date.now()).then(r => r.json()),
-  fetch("./data/snapshot.json?t=" + Date.now()).then(r => r.json())
+  fetch("./data/snapshot.json?t=" + Date.now()).then(r => r.json()).catch(() => ({}))
 ]).then(([master, snap]) => {
   document.getElementById("updated-at").textContent = "最終更新: " + (snap.updatedAt || "未取得");
   document.getElementById("regime-text").textContent = snap.regimeSummary || "待機中";
 
-  // 米国先行バー描画
   const usBar = document.getElementById("us-bar");
   master.usMacroBar.forEach(u => {
     const q = (snap.us && snap.us[u.symbol]) || {};
@@ -101,7 +234,6 @@ Promise.all([
       </div>`;
   });
 
-  // タブ＆日本株カード描画
   const layers = ["すべて", ...new Set(master.jpTargets.map(j => j.layer))];
   let active = "すべて";
   const tabsEl = document.getElementById("tabs");
@@ -112,7 +244,7 @@ Promise.all([
     layers.forEach(l => {
       const b = document.createElement("button");
       b.className = "tab" + (active === l ? " active" : "");
-      b.textContent = l;
+      b.innerHTML = l.includes("鏡像") ? `<span>${l}</span><span class="new-badge">★NEW</span>` : l;
       b.onclick = () => { active = l; render(); };
       tabsEl.appendChild(b);
     });
@@ -121,9 +253,11 @@ Promise.all([
     master.jpTargets.filter(j => active === "すべて" || j.layer === active).forEach(j => {
       const q = (snap.jp && snap.jp[j.code]) || {};
       const chg = q.changePct ?? 0;
-      const st = q.status || { code: "WAIT", label: "データ待機中" };
+      const st = resolveStatus(q.price, j.targets, q.status);
       const sign = chg >= 0 ? "+" : "";
-      const baseSign = (q.sinceBasePct ?? 0) >= 0 ? "+" : "";
+      const sincePct = q.sinceBasePct ?? (q.price ? Number((((q.price - j.basePrice) / j.basePrice) * 100).toFixed(1)) : 0);
+      const baseSign = sincePct >= 0 ? "+" : "";
+
       gridEl.innerHTML += `
         <div class="card ${st.code}">
           <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#94a3b8;margin-bottom:4px;">
@@ -137,11 +271,11 @@ Promise.all([
             </div>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
-            <span style="font-size:10.5px;color:#94a3b8;">12月基準(¥${j.basePrice.toLocaleString()})比: ${baseSign}${q.sinceBasePct ?? 0}%</span>
+            <span style="font-size:10.5px;color:#94a3b8;">12月基準(¥${j.basePrice.toLocaleString()})比: ${baseSign}${sincePct}%</span>
             ${makeSpark(q.sparkline, chg >= 0)}
           </div>
           <span class="status-pill">${st.label}</span>
-          <div style="font-size:10.5px;color:#eab308;margin-top:6px;">指値網：打診≤¥${j.targets.probe.toLocaleString()} / 本命≤¥${j.targets.core.toLocaleString()}</div>
+          <div style="font-size:10.5px;color:#eab308;margin-top:6px;">指値網：打診≤¥${j.targets.probe.toLocaleString()} / 本命≤¥${j.targets.core.toLocaleString()} / セリクラ≤¥${j.targets.climax.toLocaleString()}</div>
           <details>
             <summary>▼ 13F裏付け・物理ボトルネック詳細</summary>
             <div class="detail-body">
@@ -157,4 +291,3 @@ Promise.all([
 </script>
 </body>
 </html>
-
