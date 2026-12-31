@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2027-01-01 00:03 JST",
+  "updatedAt": "2027-01-01 07:36 JST",
   "regimeSummary": "通貨防衛・リスク回避優位（NEM買 / FERG軟調）",
   "us": {
     "FERG": {
-      "price": 235.88,
+      "price": 235.18,
       "prevClose": 238.9,
-      "changePct": -1.26,
+      "changePct": -1.56,
       "sparkline": [
         237.61,
         241.35,
@@ -13,13 +13,13 @@
         243.02,
         241.8,
         238.9,
-        235.88
+        235.18
       ]
     },
     "NEM": {
-      "price": 107.39,
+      "price": 105.95,
       "prevClose": 104.77,
-      "changePct": 2.5,
+      "changePct": 1.13,
       "sparkline": [
         106.51,
         107.8,
@@ -27,7 +27,7 @@
         107.98,
         106.37,
         104.77,
-        107.39
+        105.95
       ]
     }
   },
