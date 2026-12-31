@@ -76,8 +76,8 @@
       "layer": "③ 物理記録・サイバー防衛",
       "guruLink": "テリー・スミス流の消耗品リピートモデル＋物理保管",
       "thesis": "XRXの一過性急騰と異なるLTO磁気テープ世界8割・複合機・先端半導体材料",
-      "basePrice": 3400,
-      "targets": { "probe": 3890, "core": 3460, "climax": 3030 }
+      "basePrice": 3423,
+      "targets": { "probe": 3080, "core": 2770, "climax": 2460 }
     },
     {
       "code": "4307",
@@ -118,6 +118,46 @@
       "thesis": "2027年近傍の石化分離によるEUVペリクル等ICT素材メーカーへの変貌待ち",
       "basePrice": 1718,
       "targets": { "probe": 1665, "core": 1500, "climax": 1360 }
+    },
+    {
+      "code": "6525",
+      "yfSymbol": "6525.T",
+      "name": "KOKUSAI ELECTRIC",
+      "layer": "⑤ テラファブ×富山・鏡像枠",
+      "guruLink": "ラフォント/テッパーのAI半導体製造ボトルネック保有と同軸",
+      "thesis": "【八尾・砺波】HBM積層・GAA(2nm/1.4nm)に必須のバッチ式ALD成膜世界王者",
+      "basePrice": 4860,
+      "targets": { "probe": 4250, "core": 3850, "climax": 3400 }
+    },
+    {
+      "code": "4021",
+      "yfSymbol": "4021.T",
+      "name": "日産化学",
+      "layer": "⑤ テラファブ×富山・鏡像枠",
+      "guruLink": "テリー・スミス流の高ROE・高シェア先端消耗材モデルと同軸",
+      "thesis": "【婦中マザー工場】富山の水と電力を源流にEUV/ArF反射防止膜(ARC)と平坦化材を供給",
+      "basePrice": 6456,
+      "targets": { "probe": 5850, "core": 5250, "climax": 4650 }
+    },
+    {
+      "code": "7735",
+      "yfSymbol": "7735.T",
+      "name": "SCREEN HD",
+      "layer": "⑤ テラファブ×富山・鏡像枠",
+      "guruLink": "半導体全工程の3割を握る物理関所（スミス/クラーマン型装置独占）と同軸",
+      "thesis": "【高岡SPEワークス】超純水を大量消費するウエハー洗浄装置世界首位。『水の壁』と呉西製造網の結晶",
+      "basePrice": 14685,
+      "targets": { "probe": 13300, "core": 11950, "climax": 10600 }
+    },
+    {
+      "code": "1930",
+      "yfSymbol": "1930.T",
+      "name": "北陸電気工事",
+      "layer": "⑤ テラファブ×富山・鏡像枠",
+      "guruLink": "クラーマン保有FERG・ラフォントGE Vernovaの『現場施工』鏡像",
+      "thesis": "【富山本社・全域】米DC電力網自己負担化と南砺DC構想に直結する特高受変電・自営線の物理施工",
+      "basePrice": 1755,
+      "targets": { "probe": 1590, "core": 1430, "climax": 1270 }
     }
   ]
 }
