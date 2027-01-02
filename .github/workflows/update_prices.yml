@@ -19,11 +19,14 @@ jobs:
           python-version: '3.11'
       - run: pip install yfinance
       - run: python scripts/update_snapshot.py
-      - name: Commit updated snapshot
+      - name: Commit and push updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "actions@example.com"
           git add data/snapshot.json
-          git diff --staged --quiet || git commit -m "chore: update market snapshot"
+          if [ -f data/history.json ]; then
+            git add data/history.json
+          fi
+          git diff --staged --quiet || git commit -m "chore: update snapshot and transition history"
           git push
 
