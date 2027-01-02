@@ -206,19 +206,135 @@ function resolveStatus(price, targets, snapStatus) {
 
 renderChecklist();
 
+const JST_YMD_FMT = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit"
+});
+const JST_WEEKDAY_FMT = new Intl.DateTimeFormat("en-US", {
+  timeZone: "Asia/Tokyo", weekday: "short"
+});
+
+function getJstYmdString(date = new Date()) {
+  const parts = JST_YMD_FMT.formatToParts(date);
+  const pick = (t) => parts.find((p) => p.type === t).value;
+  return `${pick("year")}-${pick("month")}-${pick("day")}`;
+}
+
+function calcJstDiffDays(targetYmd, now = new Date()) {
+  const [ty, tm, td] = getJstYmdString(now).split("-").map(Number);
+  const [y, m, d] = targetYmd.split("-").map(Number);
+  return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(ty, tm - 1, td)) / 86400000);
+}
+
+function parseTimestampSafe(ts) {
+  if (typeof ts !== "string" || !ts.trim()) return null;
+  const normalized = ts.trim().replace(
+    /^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})(?::(\d{2}))?\s*JST$/,
+    (_, d, hm, s) => `${d}T${hm}:${s || "00"}+09:00`
+  );
+  const dt = new Date(normalized);
+  return Number.isNaN(dt.getTime()) ? null : dt;
+}
+
+function isSnapshotStale(updatedAtIso, now = new Date()) {
+  const updated = parseTimestampSafe(updatedAtIso);
+  if (!updated) return true;
+  if (now.getTime() - updated.getTime() <= 24 * 3600 * 1000) return false;
+  let weekdayHours = 0;
+  const cursor = new Date(updated.getTime());
+  while (cursor < now) {
+    const day = JST_WEEKDAY_FMT.format(cursor);
+    if (day !== "Sat" && day !== "Sun") weekdayHours += 1;
+    if (weekdayHours > 26) return true;
+    cursor.setTime(cursor.getTime() + 3600 * 1000);
+  }
+  return false;
+}
+
+function safeWriteCache(key, data) {
+  try { localStorage.setItem(key, JSON.stringify({ savedAt: new Date().toISOString(), data })); } catch (_) {}
+}
+
+function safeReadCache(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw)?.data ?? null) : null;
+  } catch (_) { return null; }
+}
+
+async function fetchJsonWithFallback(url, cacheKey, timeoutMs = 6000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(`${url}?t=${Date.now()}`, { signal: controller.signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    safeWriteCache(cacheKey, data);
+    return { data, fromCache: false, error: null };
+  } catch (err) {
+    const cached = safeReadCache(cacheKey);
+    return cached
+      ? { data: cached, fromCache: true, error: err.message }
+      : { data: null, fromCache: false, error: err.message };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function formatSyncLabel(snap, fromCache) {
+  if (!snap) return "⚠️ データ取得失敗";
+  const rawUpdated = typeof snap["updatedAt"] === "string" ? snap["updatedAt"] : "";
+  const safeTime = (snap["updatedAtDisplay"] || rawUpdated || "不明").slice(0, 16).replace("T", " ");
+  const usDate = snap["marketTradeDates"]?.["us"] || "—";
+  const jpDate = snap["marketTradeDates"]?.["jp"] || "—";
+
+  if (fromCache) return `⚠️ 通信遅延（キャッシュ表示 / 米:${usDate} 東証:${jpDate}）`;
+  if (isSnapshotStale(rawUpdated)) return `⏸ 自動更新停止中（最終: ${safeTime}）`;
+  if (snap["partialFailure"]) return `⚠️ 一部取得失敗（前回値補完 / 米:${usDate} 東証:${jpDate}）`;
+  return `🟢 監視正常（最終取引日 米:${usDate} / 東証:${jpDate}）`;
+}
 Promise.all([
-  fetch("./data/master.json?t=" + Date.now()).then(r => r.json()),
-  fetch("./data/snapshot.json?t=" + Date.now()).then(r => r.json()).catch(() => ({}))
-]).then(([master, snap]) => {
-  document.getElementById("updated-at").textContent = "最終更新: " + (snap.updatedAt || "未取得");
-  document.getElementById("regime-text").textContent = snap.regimeSummary || "待機中";
+  fetchJsonWithFallback("./data/master.json", "pir_master_v1"),
+  fetchJsonWithFallback("./data/snapshot.json", "pir_snapshot_v1"),
+  fetchJsonWithFallback("./data/events.json", "pir_events_v1")
+]).then(([masterRes, snapRes, eventsRes]) => {
+  const master = masterRes.data;
+  const rawSnap = snapRes.data;
+  const safeSnap = rawSnap || {};
+  const eventsData = eventsRes.data;
+
+  if (!master) {
+    document.getElementById("updated-at").textContent = "⚠️ マスタ読込失敗";
+    return;
+  }
+
+  const totalCount = (master.usMacroBar?.length || 0) + (master.jpTargets?.length || 0);
+  const radarBtn = document.getElementById("btn-radar");
+  if (radarBtn) radarBtn.textContent = `📡 株価迎撃レーダー（${totalCount}銘柄）`;
+
+  let eventNote = "";
+  if (eventsData && Array.isArray(eventsData.events)) {
+    const upcoming = eventsData.events
+      .filter((e) => e.status === "scheduled" || e.status === "revised")
+      .map((e) => ({ ...e, diff: calcJstDiffDays(e.date) }))
+      .filter((e) => e.diff >= 0)
+      .sort((a, b) => a.diff - b.diff);
+    if (upcoming.length > 0) {
+      const next = upcoming[0];
+      const dLabel = next.diff === 0 ? "当日" : `D-${next.diff}`;
+      eventNote = ` | 📅 次回: ${next.title} (${dLabel})`;
+    }
+  }
+  document.getElementById("updated-at").textContent = formatSyncLabel(rawSnap, snapRes.fromCache) + eventNote;
+  document.getElementById("regime-text").textContent = safeSnap["regimeSummary"] || "待機中";
 
   const usBar = document.getElementById("us-bar");
-  master.usMacroBar.forEach(u => {
-    const q = (snap.us && snap.us[u.symbol]) || {};
-    const chg = q.changePct || 0;
+  usBar.innerHTML = "";
+  master.usMacroBar.forEach((u) => {
+    const q = (safeSnap["us"] && safeSnap["us"][u.symbol]) || {};
+    const chg = q.changePct ?? 0;
     const cls = chg >= 0 ? "up" : "dn";
     const sign = chg >= 0 ? "+" : "";
+    const priceLabel = typeof q.price === "number" ? q.price.toFixed(2) : "--";
     usBar.innerHTML += `
       <div class="us-item">
         <div>
@@ -227,21 +343,21 @@ Promise.all([
           <div style="font-size:10.5px;color:#cbd5e1;margin-top:2px;">${u.guruNote}</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:15px;font-weight:800;">$${q.price ?? "--"}</div>
+          <div style="font-size:15px;font-weight:800;">$${priceLabel}</div>
           <div class="${cls}" style="font-size:11.5px;font-weight:700;">${sign}${chg}%</div>
           ${makeSpark(q.sparkline, chg >= 0)}
         </div>
       </div>`;
   });
 
-  const layers = ["すべて", ...new Set(master.jpTargets.map(j => j.layer))];
+  const layers = ["すべて", ...new Set(master.jpTargets.map((j) => j.layer))];
   let active = "すべて";
   const tabsEl = document.getElementById("tabs");
   const gridEl = document.getElementById("jp-grid");
 
   function render() {
     tabsEl.innerHTML = "";
-    layers.forEach(l => {
+    layers.forEach((l) => {
       const b = document.createElement("button");
       b.className = "tab" + (active === l ? " active" : "");
       b.innerHTML = l.includes("鏡像") ? `<span>${l}</span><span class="new-badge">★NEW</span>` : l;
@@ -250,8 +366,8 @@ Promise.all([
     });
 
     gridEl.innerHTML = "";
-    master.jpTargets.filter(j => active === "すべて" || j.layer === active).forEach(j => {
-      const q = (snap.jp && snap.jp[j.code]) || {};
+    master.jpTargets.filter((j) => active === "すべて" || j.layer === active).forEach((j) => {
+      const q = (safeSnap["jp"] && safeSnap["jp"][j.code]) || {};
       const chg = q.changePct ?? 0;
       const st = resolveStatus(q.price, j.targets, q.status);
       const sign = chg >= 0 ? "+" : "";
@@ -266,7 +382,7 @@ Promise.all([
           <div style="display:flex;justify-content:space-between;align-items:baseline;">
             <div style="font-size:15px;font-weight:800;">${j.name}</div>
             <div>
-              <span style="font-size:15px;font-weight:800;">¥${q.price ? q.price.toLocaleString() : "--"}</span>
+              <span style="font-size:15px;font-weight:800;">¥${typeof q.price === "number" ? q.price.toLocaleString() : "--"}</span>
               <span class="${chg >= 0 ? 'up' : 'dn'}" style="font-size:11.5px;font-weight:700;margin-left:4px;">${sign}${chg}%</span>
             </div>
           </div>
@@ -291,3 +407,4 @@ Promise.all([
 </script>
 </body>
 </html>
+
