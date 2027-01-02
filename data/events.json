@@ -11,7 +11,7 @@
       "category": "monetary_policy",
       "scope": ["personal", "municipality"],
       "title": "日銀 金融政策決定会合（1月・展望レポート公表）",
-      "source_url": "https://boj.or.jp",
+      "source_url": "https://boj.or.jp/mopo/mpmsche_minu/index.htm",
       "watch_metric": "無担保コール翌日物金利・長期金利",
       "falsification": "政策金利据え置きかつ10年債利回りが基準値以下に低下した場合は警戒解除"
     }
