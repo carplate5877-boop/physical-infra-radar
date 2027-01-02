@@ -1,6 +1,13 @@
 {
-  "updatedAt": "2027-01-02 07:33 JST",
-  "regimeSummary": "通貨防衛・リスク回避優位（NEM買 / FERG軟調）",
+  "schemaVersion": "1.2",
+  "updatedAt": "2027-01-03T02:41:50+09:00",
+  "updatedAtDisplay": "2027-01-03 02:41 JST",
+  "partialFailure": false,
+  "marketTradeDates": {
+    "us": "2026-12-31",
+    "jp": "2026-12-30"
+  },
+  "regimeSummary": "🟡 金鉱・防衛優位（信用収縮・スタグフレーション警戒）",
   "us": {
     "FERG": {
       "price": 235.18,
@@ -14,7 +21,8 @@
         241.8,
         238.9,
         235.18
-      ]
+      ],
+      "lastTradeDate": "2026-12-31"
     },
     "NEM": {
       "price": 105.95,
@@ -28,7 +36,8 @@
         106.37,
         104.77,
         105.95
-      ]
+      ],
+      "lastTradeDate": "2026-12-31"
     }
   },
   "jp": {
@@ -45,11 +54,13 @@
         1247.5,
         1264.0
       ],
+      "lastTradeDate": "2026-12-30",
       "status": {
         "code": "WAIT",
         "label": "待機（打診まで -14.2%）"
       },
-      "sinceBasePct": 2.02
+      "prevStatusCode": "WAIT",
+      "sinceBasePct": 2.0
     },
     "8058": {
       "price": 5283.0,
@@ -64,11 +75,13 @@
         5192.0,
         5283.0
       ],
+      "lastTradeDate": "2026-12-30",
       "status": {
         "code": "WAIT",
         "label": "待機（打診まで -15.6%）"
       },
-      "sinceBasePct": -0.97
+      "prevStatusCode": "WAIT",
+      "sinceBasePct": -1.0
     },
     "9503": {
       "price": 2842.0,
@@ -83,11 +96,13 @@
         2806.0,
         2842.0
       ],
+      "lastTradeDate": "2026-12-30",
       "status": {
         "code": "WAIT",
         "label": "待機（打診まで -12.0%）"
       },
-      "sinceBasePct": 3.95
+      "prevStatusCode": "WAIT",
+      "sinceBasePct": 4.0
     },
     "4043": {
       "price": 3904.0,
@@ -102,11 +117,13 @@
         3923.0,
         3904.0
       ],
+      "lastTradeDate": "2026-12-30",
       "status": {
         "code": "WAIT",
         "label": "待機（打診まで -10.3%）"
       },
-      "sinceBasePct": 5.54
+      "prevStatusCode": "WAIT",
+      "sinceBasePct": 5.5
     },
     "6617": {
       "price": 5540.0,
@@ -121,11 +138,13 @@
         5610.0,
         5540.0
       ],
+      "lastTradeDate": "2026-12-30",
       "status": {
         "code": "WAIT",
         "label": "待機（打診まで -17.9%）"
       },
-      "sinceBasePct": 9.27
+      "prevStatusCode": "WAIT",
+      "sinceBasePct": 9.3
     },
     "4901": {
       "price": 4326.0,
@@ -140,11 +159,13 @@
         4287.0,
         4326.0
       ],
+      "lastTradeDate": "2026-12-30",
       "status": {
         "code": "WAIT",
         "label": "待機（打診まで -10.1%）"
       },
-      "sinceBasePct": 3.52
+      "prevStatusCode": "WAIT",
+      "sinceBasePct": 3.5
     },
     "4307": {
       "price": 7753.0,
@@ -159,11 +180,13 @@
         7565.0,
         7753.0
       ],
+      "lastTradeDate": "2026-12-30",
       "status": {
         "code": "WAIT",
         "label": "待機（打診まで -14.2%）"
       },
-      "sinceBasePct": 6.12
+      "prevStatusCode": "WAIT",
+      "sinceBasePct": 6.1
     },
     "5713": {
       "price": 6212.0,
@@ -178,11 +201,13 @@
         6237.0,
         6212.0
       ],
+      "lastTradeDate": "2026-12-30",
       "status": {
         "code": "WAIT",
         "label": "待機（打診まで -5.0%）"
       },
-      "sinceBasePct": -0.97
+      "prevStatusCode": "WAIT",
+      "sinceBasePct": -1.0
     },
     "5016": {
       "price": 2032.5,
@@ -197,11 +222,13 @@
         1994.0,
         2032.5
       ],
+      "lastTradeDate": "2026-12-30",
       "status": {
         "code": "WAIT",
         "label": "待機（打診まで -13.9%）"
       },
-      "sinceBasePct": 2.65
+      "prevStatusCode": "WAIT",
+      "sinceBasePct": 2.7
     },
     "4183": {
       "price": 1788.5,
@@ -216,10 +243,12 @@
         1787.0,
         1788.5
       ],
+      "lastTradeDate": "2026-12-30",
       "status": {
         "code": "WAIT",
         "label": "待機（打診まで -6.9%）"
       },
+      "prevStatusCode": "WAIT",
       "sinceBasePct": 4.1
     },
     "6525": {
@@ -235,10 +264,12 @@
         4834.0,
         4748.0
       ],
+      "lastTradeDate": "2026-12-30",
       "status": {
         "code": "WAIT",
         "label": "待機（打診まで -10.5%）"
       },
+      "prevStatusCode": "WAIT",
       "sinceBasePct": -2.3
     },
     "4021": {
@@ -254,10 +285,12 @@
         6506.0,
         6482.0
       ],
+      "lastTradeDate": "2026-12-30",
       "status": {
         "code": "WAIT",
         "label": "待機（打診まで -9.8%）"
       },
+      "prevStatusCode": "WAIT",
       "sinceBasePct": 0.4
     },
     "7735": {
@@ -273,11 +306,13 @@
         7485.0,
         7415.0
       ],
+      "lastTradeDate": "2026-12-30",
       "status": {
         "code": "WAIT",
         "label": "待機（打診まで -10.3%）"
       },
-      "sinceBasePct": 0.98
+      "prevStatusCode": "WAIT",
+      "sinceBasePct": 1.0
     },
     "1930": {
       "price": 1767.0,
@@ -292,11 +327,14 @@
         1791.0,
         1767.0
       ],
+      "lastTradeDate": "2026-12-30",
       "status": {
         "code": "WAIT",
         "label": "待機（打診まで -10.0%）"
       },
-      "sinceBasePct": 0.68
+      "prevStatusCode": "WAIT",
+      "sinceBasePct": 0.7
     }
-  }
+  },
+  "transitions": []
 }
